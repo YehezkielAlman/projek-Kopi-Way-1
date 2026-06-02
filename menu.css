@@ -1,0 +1,611 @@
+/* ============================================================
+   MENU.CSS — Dedicated Menu Page Styles
+   Kopiway Green Brand
+   ============================================================ */
+
+/* ===================== PAGE SETUP ===================== */
+.menu-page { background: var(--cream-pale); }
+
+/* Navbar always scrolled on menu page */
+.menu-page .navbar.scrolled {
+    background: rgba(13, 79, 46, 0.97);
+}
+
+.active-page {
+    background: rgba(240, 232, 208, 0.15) !important;
+    color: var(--cream) !important;
+    border-radius: var(--radius-full);
+}
+
+/* ===================== MENU HERO ===================== */
+.menu-hero {
+    position: relative;
+    background: var(--green-dark);
+    padding: 140px 24px 80px;
+    text-align: center;
+    overflow: hidden;
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Checkerboard background pattern */
+.menu-hero-checker {
+    position: absolute; inset: 0;
+    background-image:
+        linear-gradient(45deg, rgba(240,232,208,0.05) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(240,232,208,0.05) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(240,232,208,0.05) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(240,232,208,0.05) 75%);
+    background-size: 50px 50px;
+    background-position: 0 0, 0 25px, 25px -25px, -25px 0px;
+    pointer-events: none;
+}
+
+/* Top checker stripe */
+.menu-hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--cream) 0px, var(--cream) 20px,
+        var(--green-dark) 20px, var(--green-dark) 40px
+    );
+    z-index: 2;
+}
+
+.menu-hero-content {
+    position: relative; z-index: 1;
+    max-width: 800px;
+    animation: fadeUp 0.8s ease forwards;
+}
+
+.menu-hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(240,232,208,0.12);
+    border: 1px solid rgba(240,232,208,0.25);
+    color: var(--cream);
+    padding: 7px 20px;
+    border-radius: var(--radius-full);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+}
+
+.menu-hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 0.95;
+    letter-spacing: 0.04em;
+    color: var(--cream);
+    margin-bottom: 20px;
+}
+
+.menu-title-outline {
+    color: transparent;
+    -webkit-text-stroke: 3px var(--cream);
+}
+
+.menu-hero-sub {
+    font-size: 1rem;
+    color: rgba(240,232,208,0.72);
+    line-height: 1.7;
+    margin-bottom: 32px;
+}
+
+.menu-hero-sub strong { color: var(--cream); }
+
+/* Price range badges row */
+.price-range-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.price-badge-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(240,232,208,0.12);
+    border: 1px solid rgba(240,232,208,0.3);
+    color: var(--cream);
+    padding: 10px 22px;
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+}
+
+.price-badge-hero.new-badge {
+    background: rgba(34, 160, 94, 0.25);
+    border-color: rgba(34, 160, 94, 0.4);
+    color: #6ecca4;
+}
+
+.pbl { opacity: 0.7; font-size: 0.78rem; }
+.pbv { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 0.06em; }
+
+.menu-hero-scroll {
+    position: absolute;
+    bottom: 24px; left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: rgba(240,232,208,0.4);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    font-weight: 700;
+}
+
+/* ===================== MAIN MENU CONTENT ===================== */
+.menu-main { padding: 64px 0 100px; }
+
+/* ===================== FILTER BAR ===================== */
+.filter-bar {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+    padding: 4px;
+    background: var(--white);
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(13,79,46,0.1);
+    box-shadow: var(--shadow-sm);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.filter-btn {
+    padding: 10px 22px;
+    border-radius: var(--radius-full);
+    border: none;
+    background: transparent;
+    color: var(--text-light);
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-family: 'Space Grotesk', sans-serif;
+    cursor: pointer;
+    transition: all var(--transition);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+}
+
+.filter-btn:hover {
+    background: var(--green-pale);
+    color: var(--green-dark);
+}
+
+.filter-btn.active {
+    background: var(--green-dark);
+    color: var(--cream);
+    box-shadow: 0 4px 12px rgba(13,79,46,0.3);
+}
+
+/* ===================== MENU FULL GRID ===================== */
+.menu-full-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-bottom: 60px;
+}
+
+/* Featured card spans 2 columns */
+.mcard-featured {
+    grid-column: span 2;
+}
+
+/* ===================== MENU CARD ===================== */
+.mcard {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    border: 1px solid rgba(13,79,46,0.09);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.mcard:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+    border-color: rgba(13,79,46,0.2);
+}
+
+.mcard-featured {
+    border: 2px solid var(--green-accent);
+    display: flex;
+    flex-direction: row; /* horizontal layout for featured */
+}
+
+/* ===================== CARD IMAGE ===================== */
+.mcard-img-wrap {
+    position: relative;
+    overflow: hidden;
+    background: var(--green-dark);
+    flex-shrink: 0;
+}
+
+/* Regular card: image on top */
+.mcard:not(.mcard-featured) .mcard-img-wrap {
+    aspect-ratio: 4/3;
+    width: 100%;
+}
+
+/* Featured card: image on left side */
+.mcard-featured .mcard-img-wrap {
+    width: 45%;
+    min-height: 320px;
+}
+
+.mcard-img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.mcard:hover .mcard-img { transform: scale(1.06); }
+
+/* Image placeholders */
+.mcard-img-placeholder {
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 200px;
+}
+
+.mcard-img-placeholder.butterscotch { background: linear-gradient(135deg, #1a5430, #0d4425); }
+.mcard-img-placeholder.matcha { background: linear-gradient(135deg, #1d5c30, #0d4825); }
+.mcard-img-placeholder.coklat { background: linear-gradient(135deg, #2a4a20, #1a3c15); }
+
+.pip-emoji { font-size: 2.8rem; }
+.pip-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.1em;
+    color: var(--cream);
+}
+.pip-sub {
+    font-size: 0.72rem;
+    color: rgba(240,232,208,0.6);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* Overlay gradient text at bottom of image */
+.mcard-overlay-text {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 32px 16px 14px;
+    background: linear-gradient(to top, rgba(6,31,18,0.85), transparent);
+    transform: translateY(100%);
+    transition: transform var(--transition);
+}
+
+.mcard:hover .mcard-overlay-text { transform: translateY(0); }
+
+.mot-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    color: var(--cream);
+    line-height: 1;
+}
+
+.mot-sub {
+    font-size: 0.72rem;
+    color: rgba(240,232,208,0.7);
+    letter-spacing: 0.06em;
+    margin-top: 2px;
+}
+
+/* ===================== BADGES ===================== */
+.mcard-badges {
+    position: absolute;
+    top: 12px; left: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.mbadge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    text-transform: uppercase;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.mbadge.new        { background: var(--green-accent); color: var(--white); }
+.mbadge.seasonal   { background: rgba(240,232,208,0.2); color: var(--cream); border: 1px solid rgba(240,232,208,0.4); }
+.mbadge.bestseller { background: var(--cream); color: var(--green-dark); }
+.mbadge.arabika    { background: var(--green-dark); color: var(--cream); }
+.mbadge.lokal      { background: rgba(255,255,255,0.15); color: var(--cream); border: 1px solid rgba(255,255,255,0.3); }
+.mbadge.premium    { background: rgba(200,160,74,0.9); color: var(--white); }
+.mbadge.noncoffee  { background: rgba(255,255,255,0.15); color: var(--cream); border: 1px solid rgba(255,255,255,0.3); }
+.mbadge.kids       { background: rgba(240,232,208,0.2); color: var(--cream); }
+
+/* ===================== CARD BODY ===================== */
+.mcard-body {
+    padding: 24px 24px 26px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.mcard-featured .mcard-body { padding: 32px 32px; justify-content: center; }
+
+.mcard-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.mcard-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+.mcard-featured .mcard-name { font-size: 1.5rem; }
+
+.mcard-sub {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 3px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.mcard-price-wrap { text-align: right; }
+
+.mcard-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.04em;
+    color: var(--green-dark);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.mcard-featured .mcard-price { font-size: 1.8rem; }
+
+.mcard-desc {
+    font-size: 0.88rem;
+    color: var(--text-light);
+    line-height: 1.65;
+    margin-bottom: 16px;
+    flex: 1;
+}
+
+.mcard-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+
+.mchip {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    background: var(--green-pale);
+    color: var(--green-dark);
+    border: 1px solid rgba(13,79,46,0.15);
+}
+
+.mchip.ice        { background: rgba(173,216,230,0.3); color: #1a6a8a; border-color: rgba(173,216,230,0.5); }
+.mchip.robusta    { background: var(--green-dark); color: var(--cream); border-color: transparent; }
+.mchip.arabika    { background: var(--green-medium); color: var(--cream); border-color: transparent; }
+.mchip.seasonal-chip { background: var(--green-accent); color: var(--white); border-color: transparent; }
+.mchip.lokal-chip { background: rgba(200,160,74,0.15); color: #8a6a20; border-color: rgba(200,160,74,0.3); }
+.mchip.premium-chip  { background: rgba(200,160,74,0.2); color: #7a5a10; border-color: rgba(200,160,74,0.4); }
+.mchip.noncoffee-chip { background: rgba(90,122,58,0.15); color: var(--green-medium); border-color: rgba(90,122,58,0.3); }
+
+.mcard-divider {
+    height: 1px;
+    background: linear-gradient(to right, var(--green-pale), transparent);
+    margin: 0 0 16px;
+}
+
+.mcard-info-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.mcard-info-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+/* ===================== HIDDEN / FILTER ===================== */
+.mcard.hidden {
+    display: none;
+}
+
+/* ===================== NO RESULTS ===================== */
+.no-results {
+    text-align: center;
+    padding: 80px 24px;
+    color: var(--text-muted);
+}
+
+.no-results span { font-size: 3rem; display: block; margin-bottom: 16px; }
+.no-results p { font-size: 1.1rem; }
+
+/* ===================== BOTTOM CTA ===================== */
+.menu-bottom-cta {
+    background: var(--green-dark);
+    border-radius: var(--radius-xl);
+    padding: 40px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.menu-bottom-cta::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 200px; height: 100%;
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(240,232,208,0.04) 0px, rgba(240,232,208,0.04) 10px,
+        transparent 10px, transparent 20px
+    );
+}
+
+.mbcta-left h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.06em;
+    color: var(--cream);
+    margin-bottom: 6px;
+}
+
+.mbcta-left p {
+    color: rgba(240,232,208,0.65);
+    font-size: 0.92rem;
+}
+
+/* ===================== MINI FOOTER ===================== */
+.menu-footer {
+    background: var(--green-darkest);
+    padding: 32px 0;
+    border-top: 1px solid rgba(240,232,208,0.08);
+}
+
+.mf-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.mf-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mf-name {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--cream);
+    letter-spacing: -0.02em;
+}
+
+.mf-tag {
+    font-size: 0.65rem;
+    color: rgba(240,232,208,0.4);
+    font-style: italic;
+}
+
+.mf-links {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.mf-links a {
+    color: rgba(240,232,208,0.5);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: color var(--transition);
+}
+
+.mf-links a:hover { color: var(--cream); }
+
+.mf-copy {
+    font-size: 0.78rem;
+    color: rgba(240,232,208,0.25);
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 1024px) {
+    .menu-full-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .mcard-featured {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 768px) {
+    .menu-full-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mcard-featured {
+        grid-column: span 1;
+        flex-direction: column;
+    }
+
+    .mcard-featured .mcard-img-wrap {
+        width: 100%;
+        min-height: 240px;
+        aspect-ratio: 16/9;
+    }
+
+    .menu-bottom-cta {
+        flex-direction: column;
+        text-align: center;
+        padding: 32px 24px;
+    }
+
+    .mf-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .mf-links {
+        justify-content: center;
+    }
+
+    .filter-bar {
+        padding: 6px;
+        border-radius: var(--radius-xl);
+        max-width: 100%;
+        justify-content: flex-start;
+        overflow-x: auto;
+    }
+
+    .filter-btn { font-size: 0.78rem; padding: 8px 16px; }
+
+    .menu-hero { padding: 120px 24px 60px; }
+    .menu-title-outline { -webkit-text-stroke: 2px var(--cream); }
+}
+
+@media (max-width: 480px) {
+    .price-range-row { flex-direction: column; align-items: center; }
+    .mcard-featured .mcard-body { padding: 20px; }
+}
